@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Environment & OS
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Large raw video, audio, and render outputs
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.aiff
+*.flac
+videos/*/raw/
+videos/*/out/
+renders/
+.hyperframes/
+tmp/

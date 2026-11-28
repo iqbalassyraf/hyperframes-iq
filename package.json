@@ -1,0 +1,13 @@
+{
+  "name": "hyperframes-iq",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HyperFrames video production workspace and YouTube thumbnail design system for Archtificial",
+  "scripts": {
+    "thumb:render": "node thumbnails/render.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}
