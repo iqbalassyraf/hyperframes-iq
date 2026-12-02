@@ -28,29 +28,38 @@
   /* Element 1: Top-left Discro lockup */
   .brand-bar {
     position: absolute;
-    top: 34px;
-    left: 48px;
+    top: 42px;
+    left: 52px;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 20px;
     z-index: 5;
   }
 
   .discro-dark {
-    height: 86px;
+    height: 58px;
     width: auto;
-    margin-left: -20px;
+    display: block;
+  }
+
+  .plus-dot {
+    font-family: "Inter", sans-serif;
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1;
+    color: #141418;
+    margin-top: -2px;
   }
 
   .gemini-pill {
-    width: 60px;
-    height: 60px;
-    border-radius: 16px;
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
     border: 3px solid #141418;
     box-shadow: 5px 5px 0 #141418;
     overflow: hidden;
-    margin-left: -10px;
     background: #FFFFFF;
+    flex-shrink: 0;
   }
 
   .gemini-pill img {
@@ -183,9 +192,10 @@
   <div class="paper-dots"></div>
 
   <div class="brand-bar">
-    <img class="discro-dark" src="../../brand/logos/discro/discro-logo-transparent-dark-text.png" alt="Discro" />
+    <img class="discro-dark" src="assets/discro-dark-tight.png" alt="Discro" />
+    <span class="plus-dot">+</span>
     <div class="gemini-pill">
-      <img src="../../brand/logos/gemini/gemini-logo.png" alt="Gemini" />
+      <img src="assets/gemini-tight.png" alt="Gemini" />
     </div>
   </div>
 

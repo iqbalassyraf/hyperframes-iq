@@ -38,35 +38,39 @@
   /* Element 1: Top-left brand lockup */
   .brand-row {
     position: absolute;
-    top: 42px;
+    top: 46px;
     left: 52px;
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 22px;
     z-index: 4;
   }
 
   .discro-lockup {
-    height: 92px;
+    height: 60px;
     width: auto;
-    margin-left: -22px;
+    display: block;
     filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6));
   }
 
   .plus-dot {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 28px;
-    font-weight: 800;
+    font-family: "Inter", sans-serif;
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
     color: #10B981;
-    margin-left: -14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -2px;
   }
 
   .gemini-badge {
-    width: 68px;
-    height: 68px;
-    border-radius: 18px;
+    width: 62px;
+    height: 62px;
+    border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 255, 255, 0.22);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
     flex-shrink: 0;
   }
 
@@ -196,10 +200,10 @@
   <div class="grid-overlay"></div>
 
   <div class="brand-row">
-    <img class="discro-lockup" src="../../brand/logos/discro/discro-logo-transparent-white-text.png" alt="Discro" />
+    <img class="discro-lockup" src="assets/discro-white-tight.png" alt="Discro" />
     <span class="plus-dot">+</span>
     <div class="gemini-badge">
-      <img src="../../brand/logos/gemini/gemini-logo.png" alt="Gemini" />
+      <img src="assets/gemini-tight.png" alt="Gemini" />
     </div>
   </div>
 
