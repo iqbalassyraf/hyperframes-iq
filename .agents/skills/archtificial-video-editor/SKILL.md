@@ -11,40 +11,38 @@ Standardized production workflow for all Archtificial / Discro / GridWork / RedH
 
 Before designing any scene or touching audio:
 1. Read `brand/brand-guidelines.md` (colors, typography, logo rules).
-2. Read `brand/FRAME.md` (Warm Editorial Playground frame layout, desk framing, and HyperFrames guardrails).
+2. Read `brand/FRAME.md` (Warm Editorial Playground frame layout, Hybrid Motion Decision Matrix, and HyperFrames guardrails).
 3. Check `brand/audio/` for any available background music tracks.
 
 ## Standard Production Loop
 
-### 1. Ingest & Transcribe
+### 1. Ingest, Screen-Audit & Transcribe
 - Download raw footage from Google Drive **Editing** (`16h-htwOIHXiucFmhxGPVuDfjyFBkmswD`) into `videos/<slug>/raw/`.
 - Extract audio and transcribe with `faster-whisper` (`word_timestamps=True`, `vad_filter=True`) to `videos/<slug>/work/transcript.json`.
+- **Screen Activity Audit:** Extract a 12-frame contact sheet across the raw recording so you classify **Static / Loading / Conceptual** sections (~25–35%) vs. **Active Live UI Demo** sections (~65–75%). Never hide active product scrolling/clicking behind full-screen graphics!
 
 ### 2. Safe, Non-Destructive Audio Mastering
 - Run `python3 scripts/audio_master.py --probe <raw-video>` first.
-- **Never double-denoise:** `scripts/audio_master.py` automatically skips `afftdn` if raw noise floor is already clean (`< -65 dB`), and applies only gentle high-pass (`80 Hz`), light compression (`2:1`), and `-14 LUFS` normalization (`≤ -1.0 dBTP`).
+- **Never double-denoise:** `scripts/audio_master.py` automatically skips `afftdn` if raw noise floor is already clean (`< -62 dB`), and applies only gentle high-pass (`80 Hz`), light compression (`2:1`), and `-14 LUFS` normalization (`≤ -1.5 dBTP`).
 - If a music bed is requested from `brand/audio/`, mix it at `-27 dB` under speech with automatic sidechain ducking.
 
-### 3. Tight Pacing (Native 1.0× 30 fps)
-- Trim silences `> 0.48s` down to `0.16s` (`KEEP_PAD = 0.08`) with `12ms` audio edge fades so pacing stays crisp without speed-warping or dropped frames.
-- Frame `16:10` live screen recordings on the warm `#EFECE4` studio desk (`1626×1016` + `3px` `#141418` border).
+### 3. Clear-Tempo Pacing (Native 1.0× 30 fps)
+- Trim long silences (`>= 0.72s`) down to a comfortable `0.30s` natural breath (`KEEP_PAD = 0.15`) with `12ms` audio edge fades so pacing feels clean and effortless for non-native & commuter listeners — never speed-warp (`1.12×`) or create frantic jump cuts.
+- Frame live screen recordings on the warm `#EFECE4` studio desk (`1760×990` for `16:9` or `1626×1016` for `16:10`, `3px` `#141418` border).
 
-### 4. HyperFrames Warm Editorial Cutaways
-- Map 5–8 high-impact spoken moments to full-screen `#FAF8F3` HyperFrames cutaways (`videos/<slug>/graphics_editorial/`), using:
-  - `Instrument Serif` + `Inter` + `JetBrains Mono`
-  - Dark-text transparent logos from `brand/logos/`
-  - Animated highlighter sweeps, tilted offset-shadow cards, ink SVG connectors, rubber stamps, and two-stage yellow + ink wipes.
-- Run `hyperframes snapshot` on key timestamps and visually inspect PNGs before rendering full MP4s.
-- Keep static-dedup intact (no continuous background drift; initialize transforms via `gsap.set()`).
+### 4. Two-Mode Warm Editorial Motion
+- **Mode A — Full-Screen Editorial Cutaways (Static/Loading/Outro Only):** Full-screen `#FAF8F3` HyperFrames scenes with `Instrument Serif` + `Inter` + `JetBrains Mono`, dark-text logos (`brand/logos/`), tilted cards, highlighter sweeps, ink SVG connectors, and two-stage yellow + ink wipes.
+- **Mode B — Transparent Flying Callouts (`2.5–3.5s` over Active Live UI):** Render compact Warm Editorial keyword/logo pills with true RGBA transparency (`omitBackground: true`) positioned `48px` inside top-left or top-right safe zones so key spoken terms (`Gemini`, `Zero-LLM AST Parser`, `Horizon 1/2/3`, `Nygard ADRs`) pop on screen without obscuring the live product demo or bottom-right webcam.
 
 ### 5. Assemble, Verify, Deliver
 - Composite at native `1.0×` 30 fps (`-preset fast -crf 16`, `-movflags +faststart`).
-- Extract a 6-frame contact sheet (`editorial-verify-sheet.png`) and inspect visually with `view_file`.
+- Extract a 6-frame contact sheet (`verify-sheet.png`) showing both full-screen cutaways and live UI + flying callouts, and inspect visually with `view_file`.
 - Upload draft to Google Drive **Editing** and bookmark the Drive URL (`UserFacing: true`).
 - When approved, move final video to Google Drive **Recorded** (`1IVzXOuYk7N9tuI1ZwTd42t0DV693ALJd`).
 
 ## Dated Lessons Learned
 
-- **2026-11-29 (Audio):** Never compress raw audio before measuring/gating hiss — compressing hot mic input (`-52 dB` floor) pumps hiss between words. Conversely, never apply `afftdn` when raw noise floor is already `< -65 dB`.
-- **2026-11-29 (Motion Smoothness):** Never apply `1.12×` speed-up to 30 fps HyperFrames animations or screen recordings — it drops 1 in ~8 frames and causes visible micro-stutter. Fix pace via tight `> 0.48s` pause trims at native `1.0×` 30 fps.
+- **2026-11-29 (Audio):** Never compress raw audio before measuring/gating hiss — compressing hot mic input (`-52 dB` floor) pumps hiss between words. Conversely, never apply `afftdn` when raw noise floor is already `< -62 dB`.
+- **2026-11-29 (Motion Smoothness):** Never apply `1.12×` speed-up to 30 fps HyperFrames animations or screen recordings — it drops 1 in ~8 frames and causes visible micro-stutter. Fix pace via clean pause trims at native `1.0×` 30 fps.
 - **2026-11-30 (Static-Dedup & StaticGuard):** Avoid continuous `bg-grid` drift so HyperFrames static-dedup saves ~85–90% render time, and initialize off-screen/zero-scale states with `gsap.set()` instead of CSS `transform`.
+- **2026-12-02 (Demo Visibility & Listening Tempo):** Keep active UI demos visible (~65–75% of runtime) using `2.5–3.5s` transparent flying keyword/logo badges instead of covering live scrolling/clicking with full-screen cutaways; use full-screen cutaways only during static explanations, loading waits, and outros, and leave comfortable `0.30s` breaths (`>= 0.72s` silence threshold) for clear listening.
