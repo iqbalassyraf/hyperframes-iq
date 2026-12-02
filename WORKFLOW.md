@@ -20,7 +20,7 @@ This repository (`hyperframes-iq`) is the workspace for **HyperFrames video edit
 ## Borumi Capture + Cloud Edit Loop
 
 1. **Capture Clean in Borumi:** `1080p @ 30fps` (or `60fps`), no burned-in captions, no AI audio filters (`BOYA mini 2` at `35–45%` macOS input + macOS `Voice Isolation` ON). Upload raw to Drive `Editing`.
-2. **Edit & Master Here:** Probe audio (`scripts/audio_master.py --probe`), audit screen activity, trim only long pauses (`>= 0.72s` → `0.30s` breath) at native `1.0×` 30 fps, pair Full-Screen Editorial cutaways (static/loading/outro) with Transparent Flying Keyword/Logo Callouts (live UI), verify visually, and upload `v1.mp4` back to `Editing`.
+2. **Edit & Master Here:** Probe audio (`scripts/audio_master.py --probe`), audit screen activity, trim only long pauses (`>= 0.72s` → `0.30s` breath) at native `1.0×` source FPS (`1:1` full-bleed `1920×1080` for `16:9` demos, `-crf 12` single-pass), pair Full-Screen Editorial cutaways (static/loading/outro) with Transparent Flying Keyword/Logo Callouts (live UI), verify visually, and upload `v1.mp4` back to `Editing`.
 3. **Finalize:** Once approved, move the finished video from `Editing` to `Recorded`.
 
 ## YouTube Thumbnail Design System

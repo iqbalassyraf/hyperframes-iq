@@ -2,12 +2,12 @@
 version: 1.1
 name: Archtificial Warm Editorial Playground — Frame Spec
 description: >
-  Video-first HyperFrames specification for Archtificial videos (1920x1080 @ 30fps).
+  Video-first HyperFrames specification for Archtificial videos (1920x1080 @ native 30fps or 60fps).
   Warm alabaster paper (#FAF8F3), editorial ink (#141418), Instrument Serif + Inter +
   JetBrains Mono, tactile offset-shadow index cards, animated highlighter sweeps,
-  transparent flying keyword/logo badges over active UI demos, and warm sand (#EFECE4)
-  studio-desk framing.
-unit: 1920x1080 @ 30fps (native 1.0x — never speed-warp rendered footage)
+  transparent flying keyword/logo badges over active UI demos, full-bleed 1:1 1080p for
+  16:9 UI demos, and warm sand (#EFECE4) studio-desk framing for non-16:9 captures.
+unit: 1920x1080 @ native source fps (30fps or 60fps, 1.0x speed — never speed-warp)
 ---
 
 # Archtificial Frame Specification (`brand/FRAME.md`)
@@ -36,19 +36,16 @@ Never hide active screen demos behind full-screen graphics. Audit frames across 
 - **Styling:** Compact `#FFFFFF` or pastel-tinted Warm Editorial pill/card (`2.5px solid #141418`, `6px 6px 0 #141418` offset shadow, `JetBrains Mono` kicker + bold `Inter`/`Instrument Serif` keyword + optional `36px` logo mark).
 - **Alpha Requirement:** Must render with true RGBA transparency (`omitBackground: true` → lossless RGBA `.mov` or `yuva420p`) so there is never an opaque backdrop hiding the screen.
 
-### C. Desk-Framed Live Screen Recording
-- **Never** leave black pillarboxes around screen recordings.
-- Frame `16:10` (`2880×1800`) inside `#EFECE4` sand:
+### C. Live Screen Framing (Zero Blur Rule)
+- **Never** leave black pillarboxes around screen recordings, and **never** fractionally downscale a native `16:9` `1920×1080` screen recording (shrinking `1920×1080` → `1760×990` blurs `11–13px` UI text).
+- **`16:9` (`1920×1080` or `3840×2160`) captures → Full-Bleed 1:1:** Keep native `1920×1080` pixel-for-pixel (use Lanczos `1920×1080` only if downsampling `4K` `3840×2160` cleanly 2:1).
+- **`16:10` (`2880×1800`) MacBook captures → `#EFECE4` Desk Frame:**
   ```text
-  scale=1626:1016:flags=lanczos,pad=1632:1022:3:3:color=#141418,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=#EFECE4,fps=30
-  ```
-- Frame `16:9` (`1920×1080`) inside `#EFECE4` sand (or full-bleed when tiny text needs max width):
-  ```text
-  fps=30,scale=1760:990:flags=lanczos,pad=1766:996:3:3:color=#141418,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=#EFECE4
+  scale=1626:1016:flags=lanczos,pad=1632:1022:3:3:color=#141418,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=#EFECE4
   ```
 
 ## 2. HyperFrames Technical Guardrails (Non-Negotiable)
 1. **Static-Dedup Friendly:** Never put continuous background drift tweens in long cutaways so HyperFrames reuses ~85–90% of hold frames.
 2. **Zero CSS `transform` Conflicts:** Never declare `transform: scaleX(0)` or `transform: translateX(...)` in CSS on any element animated by GSAP — initialize with `gsap.set(...)` inside `<script>` instead.
-3. **Native `1.0×` 30 fps Only:** Fix pacing by trimming long pauses (`>= 0.72s` → `0.30s` breath for clear non-native/commuter listening), never by `1.12×` speed-up, so animations never drop frames or micro-stutter.
-4. **Sharp Encoding:** Lanczos scaling, `-crf 14` intermediate segments, `-preset fast -crf 16` final MP4 (`-movflags +faststart`).
+3. **Native `1.0×` Source Frame Rate (`60 fps` / `30 fps`):** Match the raw recording's native frame rate (preserve `60 fps` when captured at `60 fps`). Fix pacing by trimming long pauses (`>= 0.72s` → `0.30s` breath for clear non-native/commuter listening), never by `1.12×` speed-up.
+4. **Single-Pass Sharp Encoding (`-crf 12`):** Slice and composite in a **single FFmpeg pass** directly from raw source + mastered WAV (never double-compress live UI footage through an intermediate lossy H.264 file). Final MP4: `-c:v libx264 -preset medium -crf 12 -profile:v high -level:v 4.2 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart`.
