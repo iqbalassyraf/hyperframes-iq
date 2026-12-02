@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Why AI Consultants Charge $50k For This (Free Alternative)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #0A110E;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #FFFFFF;
+    position: relative;
+  }
+
+  .bg-split {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 75% 35%, rgba(16, 185, 129, 0.25) 0%, transparent 58%),
+      radial-gradient(circle at 20% 25%, rgba(255, 90, 54, 0.16) 0%, transparent 45%),
+      #090E0C;
+  }
+
+  /* Element 1: Real UI Backdrop Card on Right (angled cleanly above bottom-right duration safe zone) */
+  .ui-right {
+    position: absolute;
+    right: 40px;
+    top: 44px;
+    width: 555px;
+    height: 550px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 3px solid #34D399;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.8), 0 0 36px rgba(16, 185, 129, 0.25);
+    transform: rotate(1.6deg);
+    z-index: 2;
+    background: #0F1713;
+  }
+
+  .ui-right img {
+    width: 118%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+    display: block;
+    filter: contrast(1.1) saturate(1.15);
+  }
+
+  /* Element 2: Discro + Gemini lockup top-left */
+  .brand-top {
+    position: absolute;
+    top: 38px;
+    left: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 5;
+  }
+
+  .brand-top .discro-lockup {
+    height: 92px;
+    width: auto;
+    margin-left: -22px;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.7));
+  }
+
+  .plus-dot {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 26px;
+    font-weight: 800;
+    color: #10B981;
+    margin-left: -12px;
+  }
+
+  .gemini-pill {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 255, 255, 0.25);
+    flex-shrink: 0;
+  }
+
+  .gemini-pill img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Element 3: Provocative 4-word headline */
+  .headline-block {
+    position: absolute;
+    left: 50px;
+    top: 170px;
+    width: 590px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .consult-word {
+    font-size: 74px;
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    color: #FF6B4A;
+    text-transform: uppercase;
+  }
+
+  .hate-line {
+    font-size: 96px;
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin-bottom: 6px;
+  }
+
+  .free-pop {
+    display: inline-block;
+    background: #10B981;
+    color: #070D0A;
+    font-size: 104px;
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    padding: 16px 32px 18px;
+    border-radius: 18px;
+    border: 4px solid #FDE047;
+    box-shadow: 0 18px 44px rgba(16, 185, 129, 0.35);
+    transform: rotate(-1.2deg);
+  }
+</style>
+</head>
+<body>
+  <div class="bg-split"></div>
+
+  <div class="brand-top">
+    <img class="discro-lockup" src="../../brand/logos/discro/discro-logo-transparent-white-text.png" alt="Discro" />
+    <span class="plus-dot">+</span>
+    <div class="gemini-pill">
+      <img src="../../brand/logos/gemini/gemini-logo.png" alt="Gemini" />
+    </div>
+  </div>
+
+  <div class="headline-block">
+    <div class="consult-word">CONSULTANTS</div>
+    <div class="hate-line">HATE THIS.</div>
+    <div class="free-pop">FREE AI.</div>
+  </div>
+
+  <div class="ui-right">
+    <img src="assets/ui-quadrant.png" alt="Discro AI Transformation Roadmap" />
+  </div>
+</body>
+</html>

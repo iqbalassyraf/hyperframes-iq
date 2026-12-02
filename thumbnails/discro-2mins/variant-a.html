@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Enterprise AI Transformation in 60 Seconds (100% Free Tool)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #070D0A;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    position: relative;
+    color: #FFFFFF;
+  }
+
+  .bg-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 78% 46%, rgba(16, 185, 129, 0.30) 0%, rgba(16, 185, 129, 0.06) 44%, transparent 72%),
+      radial-gradient(circle at 18% 82%, rgba(253, 224, 71, 0.14) 0%, transparent 48%),
+      linear-gradient(125deg, #070D0A 0%, #0C1813 58%, #070D0A 100%);
+  }
+
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.4px, transparent 1.4px);
+    background-size: 32px 32px;
+    opacity: 0.65;
+  }
+
+  /* Element 1: Top-left brand lockup */
+  .brand-row {
+    position: absolute;
+    top: 42px;
+    left: 52px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    z-index: 4;
+  }
+
+  .discro-lockup {
+    height: 92px;
+    width: auto;
+    margin-left: -22px;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6));
+  }
+
+  .plus-dot {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 28px;
+    font-weight: 800;
+    color: #10B981;
+    margin-left: -14px;
+  }
+
+  .gemini-badge {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 255, 255, 0.22);
+    flex-shrink: 0;
+  }
+
+  .gemini-badge img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Element 2: Bold 4-word hook */
+  .headline-col {
+    position: absolute;
+    left: 50px;
+    top: 178px;
+    width: 580px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .line-top {
+    font-size: 92px;
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  }
+
+  .free-pill {
+    display: inline-block;
+    background: #FDE047;
+    color: #141418;
+    font-size: 98px;
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    padding: 16px 28px 18px;
+    border-radius: 20px;
+    border: 4px solid #141418;
+    box-shadow: 10px 10px 0 #10B981, 0 22px 48px rgba(253, 224, 71, 0.28);
+    transform: rotate(-1.5deg);
+  }
+
+  /* Element 3: Real Discro 3-Horizon AI Transformation UI */
+  .ui-stage {
+    position: absolute;
+    right: 40px;
+    top: 54px;
+    width: 560px;
+    height: 552px;
+    z-index: 3;
+    transform: rotate(2.2deg);
+  }
+
+  .ui-frame {
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 3px solid rgba(52, 211, 153, 0.65);
+    background: #101613;
+    box-shadow:
+      0 28px 64px rgba(0, 0, 0, 0.78),
+      0 0 42px rgba(16, 185, 129, 0.28);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ui-chrome {
+    height: 44px;
+    background: #111B16;
+    border-bottom: 1.5px solid rgba(52, 211, 153, 0.25);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dots {
+    display: flex;
+    gap: 8px;
+  }
+  .dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .dots span:first-child { background: #EF4444; }
+  .dots span:nth-child(2) { background: #FDE047; }
+  .dots span:nth-child(3) { background: #10B981; }
+
+  .ui-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #34D399;
+    text-transform: uppercase;
+  }
+
+  .ui-shot {
+    width: 100%;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ui-shot img {
+    width: 122%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+    display: block;
+    filter: contrast(1.08) saturate(1.12);
+  }
+</style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="brand-row">
+    <img class="discro-lockup" src="../../brand/logos/discro/discro-logo-transparent-white-text.png" alt="Discro" />
+    <span class="plus-dot">+</span>
+    <div class="gemini-badge">
+      <img src="../../brand/logos/gemini/gemini-logo.png" alt="Gemini" />
+    </div>
+  </div>
+
+  <div class="headline-col">
+    <div class="line-top">ENTERPRISE<br />AI</div>
+    <div class="free-pill">FOR FREE?!</div>
+  </div>
+
+  <div class="ui-stage">
+    <div class="ui-frame">
+      <div class="ui-chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="ui-tag">3-HORIZON AI TRANSFORMATION</div>
+      </div>
+      <div class="ui-shot">
+        <img src="assets/ui-quadrant.png" alt="Discro 3-Horizon AI Transformation UI" />
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Stop Spending Weeks on AI Discovery Decks — Use This Free Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #FAF8F3;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #141418;
+    position: relative;
+  }
+
+  .paper-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(20, 20, 24, 0.11) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+
+  /* Element 1: Top-left Discro lockup */
+  .brand-bar {
+    position: absolute;
+    top: 34px;
+    left: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 5;
+  }
+
+  .discro-dark {
+    height: 86px;
+    width: auto;
+    margin-left: -20px;
+  }
+
+  .gemini-pill {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    border: 3px solid #141418;
+    box-shadow: 5px 5px 0 #141418;
+    overflow: hidden;
+    margin-left: -10px;
+    background: #FFFFFF;
+  }
+
+  .gemini-pill img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Element 2: Bold Warm Editorial hook (4 tokens) */
+  .hero-left {
+    position: absolute;
+    left: 52px;
+    top: 158px;
+    width: 600px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .old-time {
+    position: relative;
+    font-size: 76px;
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    color: #4B5563;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .old-time::after {
+    content: "";
+    position: absolute;
+    left: -8px;
+    right: -8px;
+    top: 48%;
+    height: 12px;
+    background: #C83E20;
+    transform: rotate(-3deg);
+    border-radius: 6px;
+  }
+
+  .new-time {
+    font-size: 112px;
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    color: #141418;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .free-sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: #FDE047;
+    color: #141418;
+    font-size: 94px;
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    padding: 18px 34px;
+    border: 4px solid #141418;
+    border-radius: 18px;
+    box-shadow: 10px 10px 0 #141418;
+    transform: rotate(-1.8deg);
+    text-transform: uppercase;
+  }
+
+  /* Element 3: Brutalist tilted UI card */
+  .ui-card-wrap {
+    position: absolute;
+    right: 46px;
+    top: 56px;
+    width: 575px;
+    height: 536px;
+    z-index: 3;
+    transform: rotate(1.8deg);
+  }
+
+  .ui-card {
+    width: 100%;
+    height: 100%;
+    background: #0F1713;
+    border: 4px solid #141418;
+    border-radius: 22px;
+    box-shadow: 14px 14px 0 #141418;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-top {
+    background: #141418;
+    color: #FAF8F3;
+    height: 46px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+  }
+
+  .card-top .accent {
+    color: #34D399;
+  }
+
+  .card-body {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .card-body img {
+    width: 112%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left bottom;
+    display: block;
+    filter: contrast(1.06);
+  }
+</style>
+</head>
+<body>
+  <div class="paper-dots"></div>
+
+  <div class="brand-bar">
+    <img class="discro-dark" src="../../brand/logos/discro/discro-logo-transparent-dark-text.png" alt="Discro" />
+    <div class="gemini-pill">
+      <img src="../../brand/logos/gemini/gemini-logo.png" alt="Gemini" />
+    </div>
+  </div>
+
+  <div class="hero-left">
+    <div class="old-time">2 WEEKS</div>
+    <div class="new-time">60 SEC.</div>
+    <div class="free-sticker">FREE AI.</div>
+  </div>
+
+  <div class="ui-card-wrap">
+    <div class="ui-card">
+      <div class="card-top">
+        <span>AI TRANSFORMATION</span>
+        <span class="accent">AST + GEMINI</span>
+      </div>
+      <div class="card-body">
+        <img src="assets/ui-intake-clean.png" alt="Discro Intake Studio UI" />
+      </div>
+    </div>
+  </div>
+</body>
+</html>
