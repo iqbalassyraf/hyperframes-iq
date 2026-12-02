@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #FAF8F3; color: #141418;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root {
+    width: 1920px; height: 1080px; position: relative; overflow: hidden;
+    background: #FAF8F3;
+    background-image: radial-gradient(rgba(20, 20, 24, 0.085) 1.3px, transparent 1.3px);
+    background-size: 32px 32px;
+  }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+  .mono  { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .chrome-top {
+    position: absolute; left: 64px; right: 64px; top: 42px; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 16px; border-bottom: 1.5px solid rgba(20,20,24,0.14);
+  }
+  .brand-left { display: flex; align-items: center; gap: 12px; }
+  .brand-left img { height: 36px; object-fit: contain; }
+  .kicker {
+    font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; color: #52525B;
+  }
+  .kicker .spike { color: #C83E20; font-weight: 800; margin-right: 8px; }
+  .wipe-1, .wipe-2 {
+    position: absolute; inset: 0; z-index: 98; pointer-events: none;
+    }
+  .wipe-1 { background: #FDE047; }
+  .wipe-2 { background: #141418; z-index: 99; }
+
+    
+      #scene { position: absolute; inset: 0; }
+      .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; padding: 64px 90px 0; }
+      .top-t { font-size: 92px; letter-spacing: -0.025em; }
+      .hl-wrap { position: relative; display: inline-block; padding: 0 14px; z-index: 1; }
+      .hl-bar { position: absolute; left: 0; right: 0; bottom: 8px; height: 78%; background: #FDE047; z-index: -1; border-radius: 8px; transform-origin: left center; }
+      .split { width: 100%; display: flex; align-items: center; justify-content: center; gap: 36px; }
+      .panel {
+        flex: 1; height: 420px; border-radius: 26px; padding: 48px;
+        border: 2.5px solid #141418; box-shadow: 10px 10px 0 #141418;
+        display: flex; flex-direction: column; justify-content: center; gap: 20px;
+      }
+      .p-left { background: #ECFDF5; }
+      .p-right { background: #EFF6FF; }
+      .badge { font-size: 16px; font-weight: 700; letter-spacing: 0.12em; padding: 10px 18px; border-radius: 999px; border: 2px solid #141418; align-self: flex-start; }
+      .b-mint { background: #A7F3D0; }
+      .b-blu { background: #BFDBFE; }
+      .pt { font-size: 62px; line-height: 1.05; letter-spacing: -0.02em; }
+      .ps { font-size: 26px; font-weight: 500; color: #3F3F46; line-height: 1.45; }
+      .mid-arrow { font-size: 80px; font-weight: 900; color: #C83E20; }
+    
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="15.3" data-width="1920" data-height="1080" data-fps="30">
+    <div id="scene" class="clip" data-start="0" data-duration="15.3" data-track-index="0">
+      <div class="chrome-top">
+        <div class="brand-left">
+          <img src="assets/logos/archtificial/archtificial-logo-transparent-dark-text.png" alt="Archtificial" />
+        </div>
+        <div class="kicker"><span class="spike">✱</span>03 · NEURO-SYMBOLIC ARCHITECTURE</div>
+      </div>
+      
+      <div class="wrap">
+        <h2 class="top-t serif">Zero guesswork. <span class="hl-wrap"><span class="hl-bar"></span><em>100% grounded.</em></span></h2>
+        <div class="split">
+          <div class="panel p-left">
+            <div class="badge b-mint mono">STEP 01 · DETERMINISTIC CODE</div>
+            <div class="pt serif">100% Accurate Facts</div>
+            <div class="ps">Parsed directly from your real infrastructure files — zero AI hallucinations.</div>
+          </div>
+          <div class="mid-arrow">→</div>
+          <div class="panel p-right">
+            <div class="badge b-blu mono">STEP 02 · SENIOR ARCHITECT LLM</div>
+            <div class="pt serif">3-Horizon AI Roadmap</div>
+            <div class="ps">Reasons over verified facts to design H1, H2, and H3 initiatives.</div>
+          </div>
+        </div>
+      </div>
+    
+      <div class="wipe-1"></div>
+      <div class="wipe-2"></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    gsap.set([".wipe-1", ".wipe-2"], { x: "-105%" });
+    if (document.querySelector(".hl-bar")) gsap.set(".hl-bar", { scaleX: 0 });
+        
+      tl.fromTo(".top-t", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.45 }, 0.15)
+        .to(".hl-bar", { scaleX: 1, duration: 0.55, ease: "power3.out" }, 0.5)
+        .fromTo(".p-left", { opacity: 0, x: -70 }, { opacity: 1, x: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.7)
+        .fromTo(".mid-arrow", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 4.5)
+        .fromTo(".p-right", { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 0.5, ease: "back.out(1.4)" }, 5.0);
+    
+    
+          tl.fromTo(".wipe-1", { x: "-105%" }, { x: "0%", duration: 0.28, ease: "power3.inOut" }, 14.88)
+            .fromTo(".wipe-2", { x: "-105%" }, { x: "0%", duration: 0.26, ease: "power3.inOut" }, 14.99);
+        
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

@@ -18,6 +18,9 @@ Thumbs.db
 *.flac
 videos/*/raw/
 videos/*/out/
+videos/*/work/
+videos/**/assets/logos/
 renders/
 .hyperframes/
+**/.hyperframes/
 tmp/

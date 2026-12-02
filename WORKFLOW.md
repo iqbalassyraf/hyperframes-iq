@@ -2,6 +2,13 @@
 
 This repository (`hyperframes-iq`) is the workspace for **HyperFrames video editing** and **CTR-optimized YouTube thumbnail design**.
 
+## House Style & Brand Standards
+
+- **Brand Guidelines:** [brand/brand-guidelines.md](brand/brand-guidelines.md) — Warm Editorial Playground palette, `Instrument Serif` + `Inter` + `JetBrains Mono`, logo variants, and audio targets.
+- **Video Frame Spec:** [brand/FRAME.md](brand/FRAME.md) — Full-screen editorial cutaway layout, `#EFECE4` studio-desk screen framing, and HyperFrames static-dedup/GSAP guardrails.
+- **Video Editor Skill:** [.agents/skills/archtificial-video-editor/SKILL.md](.agents/skills/archtificial-video-editor/SKILL.md) — Auto-loaded production loop for every future video edit.
+- **Audio Mastering:** [scripts/audio_master.py](scripts/audio_master.py) — Measures raw SNR first (never double-denoises clean mic audio), polishes voice to `-14 LUFS`, and supports sidechain-ducked background music from `brand/audio/`.
+
 ## Google Drive Folders
 
 | Purpose | Drive Folder | Folder ID |
@@ -10,16 +17,16 @@ This repository (`hyperframes-iq`) is the workspace for **HyperFrames video edit
 | Active Edits & Draft Renders | [Editing](https://drive.google.com/drive/folders/16h-htwOIHXiucFmhxGPVuDfjyFBkmswD) | `16h-htwOIHXiucFmhxGPVuDfjyFBkmswD` |
 | Approved / Finished Videos | [Recorded](https://drive.google.com/drive/folders/1IVzXOuYk7N9tuI1ZwTd42t0DV693ALJd) | `1IVzXOuYk7N9tuI1ZwTd42t0DV693ALJd` |
 
-## Video Editing Loop (HyperFrames + Recordly)
+## Borumi Capture + Cloud Edit Loop
 
-1. **Recordly Layout Reference:** Soft blue/teal gradient backdrop, rounded vertical webcam PiP on the left (`~20%` width), rounded screen-recording window on the right (`~78%` width) with highlighted cursor, and clean bottom captions.
-2. **Drafting:** Pull raw recordings from Drive `Editing`, edit/enhance in HyperFrames (cuts, motion graphics, overlays, captions, audio mix), render MP4, and upload versioned drafts (`v1.mp4`, `v2.mp4`, ...) back to `Editing`.
-3. **Finalizing:** Once approved, move the finished video from `Editing` to `Recorded`.
+1. **Capture Clean in Borumi:** `1080p @ 30fps`, no burned-in captions, no AI audio filters (`BOYA mini 2` at `35–45%` macOS input + macOS `Voice Isolation` ON). Upload to Drive `Editing`.
+2. **Edit & Master Here:** Probe audio (`scripts/audio_master.py --probe`), trim pauses `> 0.48s` at native `1.0×` 30 fps, build Warm Editorial HyperFrames cutaways, verify visually, and upload `v1.mp4` back to `Editing`.
+3. **Finalize:** Once approved, move the finished video from `Editing` to `Recorded`.
 
 ## YouTube Thumbnail Design System
 
-- **Brand Logos:** Synced locally under `brand/logos/` (`archtificial/`, `discro/`, `gridwork/`, `redhand/`).
-- **Portraits:** Place transparent cutout PNGs in `brand/portraits/` for Face variants.
+- **Brand Logos:** `brand/logos/` (`archtificial/`, `discro/`, `gridwork/`, `redhand/`)
+- **Portraits:** `brand/portraits/`
 - **Skill:** `.agents/skills/thumbnail-designer/SKILL.md`
 - **Renderer:**
 

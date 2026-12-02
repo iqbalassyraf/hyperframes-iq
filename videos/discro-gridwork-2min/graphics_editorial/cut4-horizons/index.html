@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #FAF8F3; color: #141418;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root {
+    width: 1920px; height: 1080px; position: relative; overflow: hidden;
+    background: #FAF8F3;
+    background-image: radial-gradient(rgba(20, 20, 24, 0.085) 1.3px, transparent 1.3px);
+    background-size: 32px 32px;
+  }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+  .mono  { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .chrome-top {
+    position: absolute; left: 64px; right: 64px; top: 42px; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 16px; border-bottom: 1.5px solid rgba(20,20,24,0.14);
+  }
+  .brand-left { display: flex; align-items: center; gap: 12px; }
+  .brand-left img { height: 36px; object-fit: contain; }
+  .kicker {
+    font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; color: #52525B;
+  }
+  .kicker .spike { color: #C83E20; font-weight: 800; margin-right: 8px; }
+  .wipe-1, .wipe-2 {
+    position: absolute; inset: 0; z-index: 98; pointer-events: none;
+    }
+  .wipe-1 { background: #FDE047; }
+  .wipe-2 { background: #141418; z-index: 99; }
+
+    
+      #scene { position: absolute; inset: 0; }
+      .h-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; padding: 64px 76px 0; }
+      .h-title { font-size: 82px; letter-spacing: -0.02em; }
+      .cols { width: 100%; display: flex; gap: 30px; }
+      .hcard {
+        flex: 1; height: 470px; border-radius: 24px; padding: 36px;
+        border: 2.5px solid #141418; box-shadow: 9px 9px 0 #141418;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .h1 { background: #ECFDF5; transform: rotate(-0.8deg); }
+      .h2 { background: #EFF6FF; transform: rotate(0.6deg); }
+      .h3 { background: #F5F3FF; transform: rotate(-0.6deg); }
+      .htag { font-size: 16px; font-weight: 700; letter-spacing: 0.14em; padding: 10px 18px; border-radius: 10px; border: 2px solid #141418; align-self: flex-start; }
+      .t1 { background: #A7F3D0; }
+      .t2 { background: #BFDBFE; }
+      .t3 { background: #DDD6FE; }
+      .hname { font-size: 56px; line-height: 1.05; letter-spacing: -0.02em; }
+      .hdesc { font-size: 25px; font-weight: 500; color: #3F3F46; line-height: 1.42; }
+      .hfoot { font-size: 20px; font-weight: 700; padding: 14px 18px; border-radius: 12px; background: #FFFFFF; border: 2px solid #141418; }
+      .bottom-bar {
+        font-size: 22px; font-weight: 700; letter-spacing: 0.06em; color: #141418;
+        background: #FDE047; border: 2.5px solid #141418; box-shadow: 6px 6px 0 #141418;
+        padding: 18px 38px; border-radius: 16px;
+      }
+    
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="28.0" data-width="1920" data-height="1080" data-fps="30">
+    <div id="scene" class="clip" data-start="0" data-duration="28.0" data-track-index="0">
+      <div class="chrome-top">
+        <div class="brand-left">
+          <img src="assets/logos/archtificial/archtificial-logo-transparent-dark-text.png" alt="Archtificial" />
+        </div>
+        <div class="kicker"><span class="spike">✱</span>04 · MCKINSEY 3-HORIZON FRAMEWORK</div>
+      </div>
+      
+      <div class="h-wrap">
+        <h2 class="h-title serif">Your 3-Horizon <em>AI Roadmap</em></h2>
+        <div class="cols">
+          <div class="hcard h1">
+            <div class="htag t1 mono">HORIZON 1</div>
+            <div class="hname serif">Quick Wins</div>
+            <div class="hdesc">Reuse your existing data warehouse for immediate ROI.</div>
+            <div class="hfoot mono">⏱ 4 WEEKS MVP</div>
+          </div>
+          <div class="hcard h2">
+            <div class="htag t2 mono">HORIZON 2</div>
+            <div class="hname serif">Grounded Workflows</div>
+            <div class="hdesc">RAG &amp; governed AI workflows across multiple repositories.</div>
+            <div class="hfoot mono">⏱ 6–8 WEEKS MVP</div>
+          </div>
+          <div class="hcard h3">
+            <div class="htag t3 mono">HORIZON 3</div>
+            <div class="hname serif">Agent Federation</div>
+            <div class="hdesc">Autonomous multi-agent systems with human-in-the-loop governance.</div>
+            <div class="hfoot mono">⏱ 12–16 WEEKS MVP</div>
+          </div>
+        </div>
+        <div class="bottom-bar mono">✓ BUILD vs. BUY TRADE-OFFS &nbsp;·&nbsp; ✓ TIME TO MVP &nbsp;·&nbsp; ✓ REAL CLOUD COSTING</div>
+      </div>
+    
+      <div class="wipe-1"></div>
+      <div class="wipe-2"></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    gsap.set([".wipe-1", ".wipe-2"], { x: "-105%" });
+    if (document.querySelector(".hl-bar")) gsap.set(".hl-bar", { scaleX: 0 });
+        
+      tl.fromTo(".h-title", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2)
+        .fromTo(".h1", { opacity: 0, y: 64 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 6.0)
+        .fromTo(".h2", { opacity: 0, y: 64 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 14.2)
+        .fromTo(".h3", { opacity: 0, y: 64 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 19.2)
+        .fromTo(".bottom-bar", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 24.0);
+    
+    
+          tl.fromTo(".wipe-1", { x: "-105%" }, { x: "0%", duration: 0.28, ease: "power3.inOut" }, 27.58)
+            .fromTo(".wipe-2", { x: "-105%" }, { x: "0%", duration: 0.26, ease: "power3.inOut" }, 27.69);
+        
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

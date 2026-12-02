@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #FAF8F3; color: #141418;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root {
+    width: 1920px; height: 1080px; position: relative; overflow: hidden;
+    background: #FAF8F3;
+    background-image: radial-gradient(rgba(20, 20, 24, 0.085) 1.3px, transparent 1.3px);
+    background-size: 32px 32px;
+  }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+  .mono  { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .chrome-top {
+    position: absolute; left: 64px; right: 64px; top: 42px; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 16px; border-bottom: 1.5px solid rgba(20,20,24,0.14);
+  }
+  .brand-left { display: flex; align-items: center; gap: 12px; }
+  .brand-left img { height: 36px; object-fit: contain; }
+  .kicker {
+    font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; color: #52525B;
+  }
+  .kicker .spike { color: #C83E20; font-weight: 800; margin-right: 8px; }
+  .wipe-1, .wipe-2 {
+    position: absolute; inset: 0; z-index: 98; pointer-events: none;
+    }
+  .wipe-1 { background: #FDE047; }
+  .wipe-2 { background: #141418; z-index: 99; }
+
+    
+      #scene { position: absolute; inset: 0; }
+      .beat { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; opacity: 0; padding: 64px 90px 0; }
+      .ba-row { width: 100%; display: flex; align-items: center; justify-content: center; gap: 40px; }
+      .ba-card {
+        flex: 1; height: 430px; border-radius: 28px; padding: 44px;
+        border: 3px solid #141418; box-shadow: 10px 10px 0 #141418;
+        display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 18px;
+      }
+      .bad { background: #FFF1F2; }
+      .good { background: #D1FAE5; }
+      .ba-lbl { font-size: 18px; font-weight: 700; letter-spacing: 0.16em; color: #52525B; }
+      .bad .ba-val { font-size: 86px; line-height: 1.0; color: #BE123C; }
+      .good .ba-val { font-size: 104px; line-height: 1.0; color: #065F46; }
+      .ba-sub { font-size: 25px; font-weight: 600; color: #3F3F46; }
+      .ba-arr { font-size: 86px; font-weight: 900; color: #C83E20; }
+      .free-big { font-size: 104px; letter-spacing: -0.025em; text-align: center; }
+      .hl-wrap { position: relative; display: inline-block; padding: 0 16px; z-index: 1; }
+      .hl-bar { position: absolute; left: 0; right: 0; bottom: 8px; height: 78%; background: #FDE047; z-index: -1; border-radius: 8px; transform-origin: left center; }
+      .free-pills { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
+      .fp {
+        font-size: 26px; font-weight: 700; background: #FFFFFF;
+        border: 2.5px solid #141418; box-shadow: 6px 6px 0 #141418;
+        padding: 20px 30px; border-radius: 18px;
+      }
+      .fp2 { background: #EFF6FF; }
+      .fp3 { background: #ECFDF5; }
+      .end-badge {
+        font-size: 18px; font-weight: 700; letter-spacing: 0.18em;
+        background: #FDE047; border: 2px solid #141418; box-shadow: 5px 5px 0 #141418;
+        padding: 12px 28px; border-radius: 999px;
+      }
+      .end-url { font-size: 132px; letter-spacing: -0.03em; color: #141418; }
+      .end-logos {
+        display: flex; align-items: center; gap: 42px;
+        background: #FFFFFF; border: 2.5px solid #141418; box-shadow: 8px 8px 0 #141418;
+        padding: 24px 48px; border-radius: 24px;
+      }
+      .end-logos img { width: 66px; height: 66px; object-fit: contain; }
+      .end-cta { font-size: 28px; font-weight: 600; color: #52525B; }
+    
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="38.9" data-width="1920" data-height="1080" data-fps="30">
+    <div id="scene" class="clip" data-start="0" data-duration="38.9" data-track-index="0">
+      <div class="chrome-top">
+        <div class="brand-left">
+          <img src="assets/logos/archtificial/archtificial-logo-transparent-dark-text.png" alt="Archtificial" />
+        </div>
+        <div class="kicker"><span class="spike">✱</span>07 · TRY IT FREE TODAY</div>
+      </div>
+      
+      <div class="beat o1">
+        <div class="ba-row">
+          <div class="ba-card bad">
+            <div class="ba-lbl mono">THE OLD WAY</div>
+            <div class="ba-val serif">Weeks of<br/><em>slide decks</em></div>
+            <div class="ba-sub">Endless discovery meetings</div>
+          </div>
+          <div class="ba-arr">→</div>
+          <div class="ba-card good">
+            <div class="ba-lbl mono">WITH DISCRO</div>
+            <div class="ba-val serif">10 Minutes</div>
+            <div class="ba-sub">Verified Architecture &amp; Roadmap</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="beat o2">
+        <div class="free-big serif"><span class="hl-wrap"><span class="hl-bar"></span><em>100% Free.</em></span> No credit card.</div>
+        <div class="free-pills">
+          <span class="fp">👤 Try as Guest Instantly</span>
+          <span class="fp fp2">☁️ Sign Up to Save Roadmaps</span>
+          <span class="fp fp3">🚀 Built for Sales &amp; Pre-Sales</span>
+        </div>
+      </div>
+
+      <div class="beat o3">
+        <div class="end-badge mono">DISCOVER WHAT'S POSSIBLE</div>
+        <div class="end-url serif">archtificial.com</div>
+        <div class="end-logos">
+          <img src="assets/logos/archtificial/archtificial-mark-transparent.png" />
+          <img src="assets/logos/discro/discro-mark-transparent.png" />
+          <img src="assets/logos/gridwork/gridwork-mark-transparent.png" />
+          <img src="assets/logos/redhand/redhand-mark-transparent.png" />
+        </div>
+        <div class="end-cta">Link in Description · Try Discro &amp; GridWork Free</div>
+      </div>
+    
+      <div class="wipe-1"></div>
+      <div class="wipe-2"></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    gsap.set([".wipe-1", ".wipe-2"], { x: "-105%" });
+    if (document.querySelector(".hl-bar")) gsap.set(".hl-bar", { scaleX: 0 });
+        
+      tl.fromTo(".o1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1)
+        .fromTo(".bad", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.6)
+        .fromTo(".ba-arr", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 6.0)
+        .fromTo(".good", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.4)" }, 6.4)
+        .to(".o1", { opacity: 0, y: -36, duration: 0.38, ease: "power2.in" }, 13.0)
+
+        .fromTo(".o2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45 }, 13.4)
+        .to(".o2 .hl-bar", { scaleX: 1, duration: 0.55, ease: "power3.out" }, 13.9)
+        .fromTo(".fp", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.5, ease: "back.out(1.5)" }, 16.5)
+        .to(".o2", { opacity: 0, y: -36, duration: 0.38, ease: "power2.in" }, 29.0)
+
+        .fromTo(".o3", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 29.4);
+    
+    
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #FAF8F3; color: #141418;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root {
+    width: 1920px; height: 1080px; position: relative; overflow: hidden;
+    background: #FAF8F3;
+    background-image: radial-gradient(rgba(20, 20, 24, 0.085) 1.3px, transparent 1.3px);
+    background-size: 32px 32px;
+  }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+  .mono  { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .chrome-top {
+    position: absolute; left: 64px; right: 64px; top: 42px; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 16px; border-bottom: 1.5px solid rgba(20,20,24,0.14);
+  }
+  .brand-left { display: flex; align-items: center; gap: 12px; }
+  .brand-left img { height: 36px; object-fit: contain; }
+  .kicker {
+    font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; color: #52525B;
+  }
+  .kicker .spike { color: #C83E20; font-weight: 800; margin-right: 8px; }
+  .wipe-1, .wipe-2 {
+    position: absolute; inset: 0; z-index: 98; pointer-events: none;
+    }
+  .wipe-1 { background: #FDE047; }
+  .wipe-2 { background: #141418; z-index: 99; }
+
+    
+      #scene { position: absolute; inset: 0; }
+      .beat { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; opacity: 0; padding: 60px 90px 0; }
+      .pill-note { font-size: 16px; font-weight: 700; letter-spacing: 0.16em; background: #EFECE4; border: 2px solid #141418; padding: 10px 24px; border-radius: 999px; box-shadow: 4px 4px 0 #141418; }
+      .hero { font-size: 112px; line-height: 1.04; letter-spacing: -0.025em; text-align: center; max-width: 1480px; }
+      .hl-wrap { position: relative; display: inline-block; padding: 0 14px; z-index: 1; }
+      .hl-bar { position: absolute; left: 0; right: 0; bottom: 8px; height: 78%; background: #FDE047; z-index: -1; border-radius: 8px; transform-origin: left center; }
+      .hl-mint { background: #A7F3D0; }
+      .silo-head { font-size: 82px; letter-spacing: -0.02em; }
+      .desk-cards { display: flex; gap: 32px; margin-top: 10px; }
+      .icard {
+        width: 310px; height: 240px; background: #FFFFFF; border: 2.5px solid #141418; border-radius: 18px;
+        box-shadow: 8px 8px 0 #141418; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .c1 { transform: rotate(-2.2deg); background: #FFFBEB; }
+      .c2 { transform: rotate(1.6deg); background: #EFF6FF; }
+      .c3 { transform: rotate(-1.4deg); background: #F0FDF4; }
+      .c4 { transform: rotate(2.1deg); background: #FFF1F2; }
+      .itag { font-size: 14px; font-weight: 700; color: #C83E20; letter-spacing: 0.12em; }
+      .it { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; }
+      .is { font-size: 20px; font-weight: 500; color: #52525B; }
+      .sticker {
+        margin-top: 12px; font-size: 20px; font-weight: 700; letter-spacing: 0.1em;
+        background: #FF5A36; color: #FFFFFF; border: 2.5px solid #141418;
+        padding: 14px 32px; border-radius: 12px; box-shadow: 5px 5px 0 #141418;
+      }
+      .discro-lockup {
+        background: #FFFFFF; border: 2.5px solid #141418; border-radius: 22px;
+        padding: 20px 44px; box-shadow: 7px 7px 0 #059669;
+      }
+      .discro-lockup img { height: 64px; object-fit: contain; display: block; }
+      .big60 { font-size: 118px; line-height: 1.02; letter-spacing: -0.025em; text-align: center; }
+      .stamps { display: flex; gap: 26px; margin-top: 8px; }
+      .st {
+        font-size: 28px; font-weight: 800; padding: 16px 34px; border-radius: 14px;
+        border: 2.5px solid #141418; box-shadow: 6px 6px 0 #141418; letter-spacing: 0.04em;
+      }
+      .s-yel { background: #FDE047; }
+      .s-blu { background: #DBEAFE; }
+      .s-cor { background: #FF5A36; color: #FFFFFF; }
+    
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="27.2" data-width="1920" data-height="1080" data-fps="30">
+    <div id="scene" class="clip" data-start="0" data-duration="27.2" data-track-index="0">
+      <div class="chrome-top">
+        <div class="brand-left">
+          <img src="assets/logos/archtificial/archtificial-logo-transparent-dark-text.png" alt="Archtificial" />
+        </div>
+        <div class="kicker"><span class="spike">✱</span>01 · ENTERPRISE AI DISCOVERY</div>
+      </div>
+      
+      <!-- Beat 1: Editorial Serif Headline + Animated Yellow Highlighter -->
+      <div class="beat b1">
+        <div class="pill-note mono">THE REALITY CHECK</div>
+        <h1 class="hero serif">Every company wants AI.<br/>Almost none know <span class="hl-wrap"><span class="hl-bar"></span><em>where to start.</em></span></h1>
+      </div>
+
+      <!-- Beat 2: Tilted Tactile Cloud Index Cards -->
+      <div class="beat b2">
+        <div class="silo-head serif">Siloed systems. <em>Siloed data.</em></div>
+        <div class="desk-cards">
+          <div class="icard c1"><div class="itag mono">CLOUD 01</div><div class="it">AWS</div><div class="is">S3 · Clickstream</div></div>
+          <div class="icard c2"><div class="itag mono">CLOUD 02</div><div class="it">GCP</div><div class="is">BigQuery</div></div>
+          <div class="icard c3"><div class="itag mono">CLOUD 03</div><div class="it">Azure</div><div class="is">Enterprise AD</div></div>
+          <div class="icard c4"><div class="itag mono">LEGACY</div><div class="it">On-Prem</div><div class="is">Oracle · SAP</div></div>
+        </div>
+        <div class="sticker mono">✕ ZERO ARCHITECTURE CLARITY</div>
+      </div>
+
+      <!-- Beat 3: Playful Mint / Ink Reveal — Solved in 60s -->
+      <div class="beat b3">
+        <div class="discro-lockup">
+          <img src="assets/logos/discro/discro-logo-transparent-dark-text.png" alt="Discro" />
+        </div>
+        <div class="big60 serif">Solved in <span class="hl-wrap"><span class="hl-bar hl-mint"></span><em>60 seconds.</em></span></div>
+        <div class="stamps">
+          <span class="st s-yel">⚡ QUICK</span>
+          <span class="st s-blu">✓ EASY</span>
+          <span class="st s-cor">★ 100% FREE</span>
+        </div>
+      </div>
+    
+      <div class="wipe-1"></div>
+      <div class="wipe-2"></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    gsap.set([".wipe-1", ".wipe-2"], { x: "-105%" });
+    if (document.querySelector(".hl-bar")) gsap.set(".hl-bar", { scaleX: 0 });
+        
+      tl.fromTo(".b1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1)
+        .to(".b1 .hl-bar", { scaleX: 1, duration: 0.6, ease: "power3.out" }, 3.4)
+        .to(".b1", { opacity: 0, y: -32, duration: 0.38, ease: "power2.in" }, 6.4)
+
+        .fromTo(".b2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.8)
+        .fromTo(".c1", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 10.2)
+        .fromTo(".c2", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 11.2)
+        .fromTo(".c3", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 12.2)
+        .fromTo(".c4", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 13.4)
+        .fromTo(".sticker", { opacity: 0, scale: 0.8, rotation: -4 }, { opacity: 1, scale: 1, rotation: -1.5, duration: 0.4, ease: "back.out(1.8)" }, 14.4)
+        .to(".b2", { opacity: 0, y: -36, duration: 0.38, ease: "power2.in" }, 16.5)
+
+        .fromTo(".b3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 17.0)
+        .to(".b3 .hl-bar", { scaleX: 1, duration: 0.55, ease: "power3.out" }, 18.2)
+        .fromTo(".s-yel", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.7)" }, 20.6)
+        .fromTo(".s-blu", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.7)" }, 21.4)
+        .fromTo(".s-cor", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.7)" }, 22.2);
+    
+    
+          tl.fromTo(".wipe-1", { x: "-105%" }, { x: "0%", duration: 0.28, ease: "power3.inOut" }, 26.78)
+            .fromTo(".wipe-2", { x: "-105%" }, { x: "0%", duration: 0.26, ease: "power3.inOut" }, 26.89);
+        
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

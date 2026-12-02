@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #FAF8F3; color: #141418;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root {
+    width: 1920px; height: 1080px; position: relative; overflow: hidden;
+    background: #FAF8F3;
+    background-image: radial-gradient(rgba(20, 20, 24, 0.085) 1.3px, transparent 1.3px);
+    background-size: 32px 32px;
+  }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+  .mono  { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .chrome-top {
+    position: absolute; left: 64px; right: 64px; top: 42px; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 16px; border-bottom: 1.5px solid rgba(20,20,24,0.14);
+  }
+  .brand-left { display: flex; align-items: center; gap: 12px; }
+  .brand-left img { height: 36px; object-fit: contain; }
+  .kicker {
+    font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; color: #52525B;
+  }
+  .kicker .spike { color: #C83E20; font-weight: 800; margin-right: 8px; }
+  .wipe-1, .wipe-2 {
+    position: absolute; inset: 0; z-index: 98; pointer-events: none;
+    }
+  .wipe-1 { background: #FDE047; }
+  .wipe-2 { background: #141418; z-index: 99; }
+
+    
+      #scene { position: absolute; inset: 0; }
+      .stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; padding-top: 64px; }
+      .head { font-size: 74px; letter-spacing: -0.02em; }
+      .pipe-grid { position: relative; width: 1640px; height: 540px; display: flex; align-items: center; justify-content: space-between; }
+      .flow-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .wire { fill: none; stroke: #141418; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; }
+      .col { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 26px; }
+      .left-col { width: 400px; }
+      .center-col { width: 410px; align-items: center; }
+      .right-col { width: 405px; }
+      .fcard {
+        background: #FFFFFF; border: 2.5px solid #141418; border-radius: 16px;
+        box-shadow: 6px 6px 0 #141418; padding: 24px; display: flex; align-items: center; gap: 16px;
+        font-size: 25px; font-weight: 700;
+      }
+      .ext { font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 8px; border: 2px solid #141418; }
+      .e1 { background: #FDE047; }
+      .e2 { background: #DBEAFE; }
+      .e3 { background: #FCE7F3; }
+      .engine-box {
+        width: 390px; padding: 40px 28px; border-radius: 26px;
+        background: #D1FAE5; border: 3px solid #141418; box-shadow: 10px 10px 0 #141418;
+        display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+      }
+      .engine-box img { width: 78px; height: 78px; object-fit: contain; }
+      .et { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; }
+      .es { font-size: 26px; font-weight: 700; color: #065F46; letter-spacing: 0.1em; }
+      .epill { font-size: 16px; font-weight: 700; color: #FFFFFF; background: #141418; padding: 10px 20px; border-radius: 999px; margin-top: 6px; }
+      .ocard {
+        background: #FFFFFF; border: 2.5px solid #141418; border-radius: 16px;
+        box-shadow: 6px 6px 0 #141418; padding: 26px 24px; font-size: 25px; font-weight: 700;
+      }
+      .comp-row { display: flex; gap: 16px; }
+      .shield {
+        flex: 1; text-align: center; font-size: 22px; font-weight: 700; padding: 20px 12px; border-radius: 14px;
+        background: #A7F3D0; border: 2.5px solid #141418; box-shadow: 5px 5px 0 #141418; color: #064E3B;
+      }
+    
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="23.1" data-width="1920" data-height="1080" data-fps="30">
+    <div id="scene" class="clip" data-start="0" data-duration="23.1" data-track-index="0">
+      <div class="chrome-top">
+        <div class="brand-left">
+          <img src="assets/logos/archtificial/archtificial-logo-transparent-dark-text.png" alt="Archtificial" />
+        </div>
+        <div class="kicker"><span class="spike">✱</span>02 · DETERMINISTIC AST PARSER</div>
+      </div>
+      
+      <div class="stage">
+        <h2 class="head serif">Instant infrastructure mapping, <em>zero hallucinations.</em></h2>
+        <div class="pipe-grid">
+          <svg class="flow-svg" viewBox="0 0 1640 540">
+            <path class="wire w1" d="M 400 100 C 510 100, 510 270, 615 270" />
+            <path class="wire w2" d="M 400 270 L 615 270" />
+            <path class="wire w3" d="M 400 440 C 510 440, 510 270, 615 270" />
+            <path class="wire w4" d="M 1025 270 C 1130 270, 1130 120, 1235 120" />
+            <path class="wire w5" d="M 1025 270 L 1235 270" />
+            <path class="wire w6" d="M 1025 270 C 1130 270, 1130 420, 1235 420" />
+          </svg>
+
+          <div class="col left-col">
+            <div class="fcard f1"><span class="ext e1 mono">.TFSTATE</span><span>Terraform State</span></div>
+            <div class="fcard f2"><span class="ext e2 mono">.CSV</span><span>ServiceNow CMDB</span></div>
+            <div class="fcard f3"><span class="ext e3 mono">.PDF</span><span>Enterprise RFP</span></div>
+          </div>
+
+          <div class="col center-col">
+            <div class="engine-box">
+              <img src="assets/logos/discro/discro-mark-transparent.png" />
+              <div class="et">Zero-LLM</div>
+              <div class="es mono">AST PARSER</div>
+              <div class="epill mono">&lt; 5MS DETERMINISTIC</div>
+            </div>
+          </div>
+
+          <div class="col right-col">
+            <div class="ocard o1">🗄️ Databases &amp; Warehouses</div>
+            <div class="ocard o2">🏛️ Systems of Record</div>
+            <div class="comp-row">
+              <span class="shield s1 mono">✓ PCI-DSS</span>
+              <span class="shield s2 mono">✓ HIPAA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+      <div class="wipe-1"></div>
+      <div class="wipe-2"></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    gsap.set([".wipe-1", ".wipe-2"], { x: "-105%" });
+    if (document.querySelector(".hl-bar")) gsap.set(".hl-bar", { scaleX: 0 });
+        
+      tl.fromTo(".head", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.15)
+        .fromTo(".f1", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.4)
+        .fromTo(".f2", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 3.0)
+        .fromTo(".f3", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 5.0)
+        .to([".w1", ".w2", ".w3"], { strokeDashoffset: 0, duration: 0.75, stagger: 0.12, ease: "power2.inOut" }, 6.8)
+        .fromTo(".engine-box", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 7.2)
+        .to([".w4", ".w5", ".w6"], { strokeDashoffset: 0, duration: 0.75, stagger: 0.12, ease: "power2.inOut" }, 11.2)
+        .fromTo(".o1", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 11.8)
+        .fromTo(".o2", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 13.6)
+        .fromTo(".s1", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 16.5)
+        .fromTo(".s2", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 18.8);
+    
+    
+          tl.fromTo(".wipe-1", { x: "-105%" }, { x: "0%", duration: 0.28, ease: "power3.inOut" }, 22.68)
+            .fromTo(".wipe-2", { x: "-105%" }, { x: "0%", duration: 0.26, ease: "power3.inOut" }, 22.79);
+        
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>
