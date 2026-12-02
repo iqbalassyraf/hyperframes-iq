@@ -2,167 +2,50 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Why Draw.io + Pricing Calculators Are Obsolete (Free AI Cloud Compiler)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet" />
+<title>Variant C — AWS vs Google Cloud vs Azure: Which Is Cheaper? (Free)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    width: 1280px;
-    height: 720px;
-    overflow: hidden;
-    background: #080C16;
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #FFFFFF;
-    position: relative;
-  }
+  body { width: 1280px; height: 720px; overflow: hidden; position: relative; color: #fff; font-family: "Inter", sans-serif;
+    background: radial-gradient(circle at 75% 55%, rgba(16,185,129,.25) 0%, transparent 60%), linear-gradient(125deg, #070B14, #0D1526 60%, #070B14); }
 
-  .bg-split {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 75% 35%, rgba(37, 99, 235, 0.28) 0%, transparent 58%),
-      radial-gradient(circle at 20% 25%, rgba(255, 90, 54, 0.16) 0%, transparent 45%),
-      #080C16;
-  }
+  .brand { position: absolute; top: 40px; left: 52px; display: flex; align-items: center; gap: 20px; }
+  .brand .gw { height: 50px; display: block; }
+  .brand .plus { font-size: 54px; font-weight: 900; line-height: 1; color: #34D399; margin-top: -4px; }
+  .brand .gem { width: 60px; height: 60px; border-radius: 14px; overflow: hidden; }
+  .brand .gem img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  .ui-right {
-    position: absolute;
-    right: 40px;
-    top: 44px;
-    width: 555px;
-    height: 550px;
-    border-radius: 22px;
-    overflow: hidden;
-    border: 3px solid #60A5FA;
-    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.8), 0 0 36px rgba(37, 99, 235, 0.30);
-    transform: rotate(1.6deg);
-    z-index: 2;
-    background: #0D131D;
-  }
+  .copy { position: absolute; left: 52px; top: 160px; width: 560px; }
+  .big { font-size: 112px; font-weight: 900; letter-spacing: -.05em; line-height: .92; text-transform: uppercase; }
+  .big .g { color: #34D399; }
+  .free { display: inline-block; margin-top: 30px; background: #FDE047; color: #141418; font-size: 58px; font-weight: 900;
+    padding: 6px 26px 10px; border-radius: 16px; transform: rotate(-3deg); letter-spacing: -.02em; }
 
-  .ui-right img {
-    width: 112%;
-    height: 100%;
-    object-fit: cover;
-    object-position: left top;
-    display: block;
-    filter: contrast(1.1) saturate(1.15);
-  }
-
-  .brand-top {
-    position: absolute;
-    top: 46px;
-    left: 50px;
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    z-index: 5;
-  }
-
-  .brand-top .gw-lockup {
-    height: 54px;
-    width: auto;
-    display: block;
-    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.7));
-  }
-
-  .plus-dot {
-    font-family: "Inter", sans-serif;
-    font-size: 46px;
-    font-weight: 900;
-    line-height: 1;
-    color: #60A5FA;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: -2px;
-  }
-
-  .gemini-pill {
-    width: 62px;
-    height: 62px;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-    flex-shrink: 0;
-  }
-
-  .gemini-pill img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .headline-block {
-    position: absolute;
-    left: 50px;
-    top: 168px;
-    width: 590px;
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-
-  .kill-word {
-    font-size: 86px;
-    font-weight: 900;
-    line-height: 0.96;
-    letter-spacing: -0.04em;
-    color: #FF6B4A;
-    text-transform: uppercase;
-  }
-
-  .dead-line {
-    font-size: 98px;
-    font-weight: 900;
-    line-height: 0.94;
-    letter-spacing: -0.045em;
-    text-transform: uppercase;
-    color: #FFFFFF;
-    margin-bottom: 6px;
-  }
-
-  .free-pop {
-    display: inline-block;
-    background: #3B82F6;
-    color: #FFFFFF;
-    font-size: 102px;
-    font-weight: 900;
-    line-height: 0.92;
-    letter-spacing: -0.045em;
-    text-transform: uppercase;
-    padding: 16px 32px 18px;
-    border-radius: 18px;
-    border: 4px solid #FDE047;
-    box-shadow: 0 18px 44px rgba(37, 99, 235, 0.42);
-    transform: rotate(-1.2deg);
-  }
+  .chart { position: absolute; right: 70px; top: 110px; width: 540px; height: 470px; display: flex; align-items: flex-end; justify-content: space-between; gap: 26px; }
+  .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .bar { width: 100%; border-radius: 18px 18px 6px 6px; display: flex; align-items: flex-start; justify-content: center; padding-top: 16px;
+    font-size: 64px; font-weight: 900; color: rgba(255,255,255,.95); }
+  .name { font-size: 40px; font-weight: 900; letter-spacing: -.02em; }
+  .q { position: absolute; right: 210px; top: 30px; font-size: 150px; font-weight: 900; color: #FDE047; transform: rotate(10deg); text-shadow: 0 10px 30px rgba(0,0,0,.6); }
 </style>
 </head>
 <body>
-  <div class="bg-split"></div>
-
-  <div class="brand-top">
-    <img class="gw-lockup" src="assets/gw-white-tight.png" alt="GridWork" />
-    <span class="plus-dot">+</span>
-    <div class="gemini-pill">
-      <img src="assets/gemini-tight.png" alt="Gemini" />
-    </div>
+  <div class="brand">
+    <img class="gw" src="assets/gw-white-tight.png" alt="GridWork" />
+    <div class="plus">+</div>
+    <div class="gem"><img src="assets/gemini-tight.png" alt="Gemini" /></div>
   </div>
 
-  <div class="headline-block">
-    <div class="kill-word">DRAW.IO</div>
-    <div class="dead-line">IS DEAD.</div>
-    <div class="free-pop">FREE AI.</div>
+  <div class="copy">
+    <div class="big">Which<br/>Cloud Is<br/><span class="g">Cheaper?</span></div>
+    <div class="free">FREE AI CHECK</div>
   </div>
 
-  <div class="ui-right">
-    <img src="assets/ui-finops-clean.png" alt="GridWork Live Cost Comparison" />
+  <div class="chart">
+    <div class="col"><div class="bar" style="height:330px;background:#F59E0B">$</div><div class="name">AWS</div></div>
+    <div class="col"><div class="bar" style="height:240px;background:#3B82F6">$</div><div class="name">GCP</div></div>
+    <div class="col"><div class="bar" style="height:290px;background:#0EA5E9">$</div><div class="name">AZURE</div></div>
   </div>
+  <div class="q">?</div>
 </body>
 </html>
