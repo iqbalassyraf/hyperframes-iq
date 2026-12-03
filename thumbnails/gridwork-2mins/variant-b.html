@@ -2,45 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Variant B — 3D: 2 Weeks → 2 Min (Free)</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: #FAF5EA; color: #141418; font-family: "Inter", sans-serif; }
-  .bg { position: absolute; inset: 0; background: url(assets/3d-stopwatch.jpg) center / cover no-repeat; transform: scale(1.12) translate(-10px, 10px); transform-origin: 80% 45%; }
-
-  .brand { position: absolute; top: 40px; left: 52px; display: flex; align-items: center; gap: 20px; }
-  .brand .gw { height: 50px; display: block; }
-  .brand .plus { font-size: 54px; font-weight: 900; line-height: 1; color: #C83E20; margin-top: -4px; }
-  .brand .gem { width: 60px; height: 60px; border-radius: 14px; overflow: hidden; border: 3px solid #141418; }
-  .brand .gem img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  .copy { position: absolute; left: 52px; top: 150px; }
-  .before { font-size: 86px; font-weight: 900; letter-spacing: -.04em; line-height: 1; color: #9C9586; position: relative; display: inline-block; text-transform: uppercase; }
-  .before::after { content: ""; position: absolute; left: -8px; right: -8px; top: 50%; height: 13px; background: #C83E20; transform: rotate(-4deg); border-radius: 7px; }
-  .after { font-size: 168px; font-weight: 900; letter-spacing: -.06em; line-height: .9; text-transform: uppercase; margin-top: 10px; color: #141418;
-    text-shadow: 0 1px 0 #FDE047, 0 2px 0 #FDE047, 0 3px 0 #FACC15, 0 4px 0 #FACC15, 0 5px 0 #EAB308, 0 6px 0 #EAB308, 0 7px 0 #CA8A04, 0 8px 0 #CA8A04,
-                 0 9px 0 #A16207, 0 10px 0 #A16207, 0 16px 24px rgba(0,0,0,.25); }
-  .sub { font-family: "Instrument Serif", serif; font-style: italic; font-size: 60px; line-height: 1; margin-top: 26px; }
-  .free { position: absolute; left: 470px; top: 120px; width: 170px; height: 170px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #FF8A6B 0%, #FF5A36 40%, #C83E20 100%); color: #fff;
-    display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 900; letter-spacing: -.03em;
-    transform: rotate(-10deg); box-shadow: inset 0 -8px 0 rgba(0,0,0,.18), 0 10px 0 #8E2A15, 0 26px 40px rgba(200,62,32,.35);
-    text-shadow: 0 3px 0 #8E2A15; }
-</style>
+<title>Variant B — 2 weeks → 2 minutes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="bg"></div>
+  <div class="bg"></div><div class="dots"></div>
+
+  <div class="title"><span class="strike">2 weeks</span><span style="font-size:90px; color:#EC4899;">→</span><span class="hl pink"><em>2 minutes</em></span></div>
+
+  <div class="hero"></div>
+
+  <div class="card" style="left:70px; top:240px; width:272px; height:330px; transform:rotate(-6deg);">
+    <div class="shot" style="background-image:url(assets/ui-finops-clean.png); background-size:1000px auto; background-position:-196px -216px;"></div>
+  </div>
+  <div class="card" style="left:880px; top:235px; width:350px; height:240px; transform:rotate(6deg);">
+    <div class="shot" style="background-image:url(assets/ui-topology-clean.png); background-size:660px auto; background-position:-82px -96px;"></div>
+  </div>
+
+  <div class="tile" style="left:400px; top:540px; transform:rotate(-8deg);"><img src="assets/aws-tight.png" alt="AWS" /></div>
+  <div class="tile" style="left:585px; top:585px; transform:rotate(4deg);"><img src="assets/gcp-tight.png" alt="GCP" /></div>
+  <div class="tile" style="left:770px; top:540px; transform:rotate(-4deg);"><img src="assets/azure-tight.png" alt="Azure" /></div>
+
+  <div class="chip" style="left:880px; top:500px; transform:rotate(3deg); background:#FDE047;">100% FREE ✦</div>
+
+  <div class="sp" style="left:380px; top:200px; color:#F59E0B;">✦</div>
+  <div class="sp" style="left:850px; top:190px; color:#8B5CF6; font-size:36px;">✦</div>
+  <div class="sp" style="left:960px; top:600px; color:#EC4899;">✧</div>
+
   <div class="brand">
     <img class="gw" src="assets/gw-dark-tight.png" alt="GridWork" />
     <div class="plus">+</div>
     <div class="gem"><img src="assets/gemini-tight.png" alt="Gemini" /></div>
   </div>
-  <div class="copy">
-    <div class="before">2 Weeks</div>
-    <div class="after">2 MIN</div>
-    <div class="sub">cloud design + pricing</div>
-  </div>
-  <div class="free">FREE</div>
 </body>
 </html>

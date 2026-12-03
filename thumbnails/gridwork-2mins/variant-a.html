@@ -2,45 +2,39 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Variant A — 3D: Type 1 Sentence, Get Your Cloud Plan (Free)</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet" />
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 1280px; height: 720px; overflow: hidden; position: relative; color: #fff; font-family: "Inter", sans-serif; background: #050913; }
-  .bg { position: absolute; inset: 0; background: url(assets/3d-city.jpg) 70% center / cover no-repeat; transform: scale(1.08); transform-origin: 85% 50%; }
-  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,9,19,.92) 0%, rgba(5,9,19,.6) 38%, transparent 60%); }
-
-  .brand { position: absolute; top: 40px; left: 52px; display: flex; align-items: center; gap: 20px; }
-  .brand .gw { height: 50px; display: block; }
-  .brand .plus { font-size: 54px; font-weight: 900; line-height: 1; color: #60A5FA; margin-top: -4px; }
-  .brand .gem { width: 60px; height: 60px; border-radius: 14px; overflow: hidden; }
-  .brand .gem img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  .copy { position: absolute; left: 52px; top: 160px; }
-  .small { font-size: 56px; font-weight: 800; letter-spacing: -.03em; color: #BFDBFE; text-shadow: 0 4px 20px rgba(0,0,0,.8); }
-  .big { font-size: 118px; font-weight: 900; letter-spacing: -.05em; line-height: .92; text-transform: uppercase; margin-top: 12px;
-    text-shadow: 0 1px 0 #93C5FD, 0 2px 0 #60A5FA, 0 3px 0 #3B82F6, 0 4px 0 #2563EB, 0 5px 0 #1D4ED8, 0 6px 0 #1E40AF, 0 7px 0 #1E3A8A,
-                 0 10px 10px rgba(0,0,0,.5), 0 20px 40px rgba(0,0,0,.6); }
-  .big .y { color: #FDE047; text-shadow: 0 1px 0 #FACC15, 0 2px 0 #EAB308, 0 3px 0 #CA8A04, 0 4px 0 #A16207, 0 5px 0 #854D0E, 0 6px 0 #713F12, 0 7px 0 #5B3410,
-                 0 10px 10px rgba(0,0,0,.5), 0 20px 40px rgba(0,0,0,.6); }
-  .free { display: inline-block; margin-top: 34px; font-size: 84px; font-weight: 900; letter-spacing: -.03em; color: #141418;
-    padding: 4px 34px 12px; border-radius: 22px; transform: rotate(-4deg);
-    background: linear-gradient(180deg, #FEF08A 0%, #FDE047 50%, #FACC15 100%);
-    box-shadow: inset 0 3px 0 rgba(255,255,255,.7), 0 10px 0 #A16207, 0 24px 40px rgba(253,224,71,.35); }
-</style>
+<title>Variant A — FREE AI Cloud Architect</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="bg"></div>
-  <div class="shade"></div>
+  <div class="bg"></div><div class="dots"></div>
+
+  <div class="title"><span class="hl"><em>Free</em></span><span>AI Cloud Architect</span></div>
+
+  <div class="hero"></div>
+
+  <div class="card" style="left:50px; top:250px; width:370px; height:250px; transform:rotate(-7deg);">
+    <div class="shot" style="background-image:url(assets/ui-topology-clean.png); background-size:660px auto; background-position:-82px -96px;"></div>
+  </div>
+  <div class="card" style="left:930px; top:220px; width:270px; height:320px; transform:rotate(6deg);">
+    <div class="shot" style="background-image:url(assets/ui-finops-clean.png); background-size:1000px auto; background-position:-196px -216px;"></div>
+  </div>
+
+  <div class="tile" style="left:420px; top:215px; transform:rotate(-8deg);"><img src="assets/aws-tight.png" alt="AWS" /></div>
+  <div class="tile" style="left:770px; top:190px; transform:rotate(7deg);"><img src="assets/gcp-tight.png" alt="GCP" /></div>
+  <div class="tile" style="left:840px; top:520px; transform:rotate(-5deg);"><img src="assets/azure-tight.png" alt="Azure" /></div>
+
+  <div class="chip" style="left:420px; top:610px; transform:rotate(-2deg);">✍️ 1 prompt → full plan</div>
+
+  <div class="sp" style="left:350px; top:180px; color:#F59E0B;">✦</div>
+  <div class="sp" style="left:905px; top:170px; color:#EC4899; font-size:36px;">✦</div>
+  <div class="sp" style="left:960px; top:560px; color:#8B5CF6;">✧</div>
+  <div class="sp" style="left:250px; top:540px; color:#10B981; font-size:34px;">✦</div>
+
   <div class="brand">
-    <img class="gw" src="assets/gw-white-tight.png" alt="GridWork" />
+    <img class="gw" src="assets/gw-dark-tight.png" alt="GridWork" />
     <div class="plus">+</div>
     <div class="gem"><img src="assets/gemini-tight.png" alt="Gemini" /></div>
-  </div>
-  <div class="copy">
-    <div class="small">Type 1 sentence →</div>
-    <div class="big">Get Your<br/><span class="y">Cloud Plan</span></div>
-    <div class="free">FREE</div>
   </div>
 </body>
 </html>
