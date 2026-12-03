@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Variant C — AWS vs Google Cloud vs Azure: Which Is Cheaper? (Free)</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<title>Variant C — 3D: Which Cloud Is Cheaper? (Free)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 1280px; height: 720px; overflow: hidden; position: relative; color: #fff; font-family: "Inter", sans-serif;
-    background: radial-gradient(circle at 75% 55%, rgba(16,185,129,.25) 0%, transparent 60%), linear-gradient(125deg, #070B14, #0D1526 60%, #070B14); }
+  body { width: 1280px; height: 720px; overflow: hidden; position: relative; color: #fff; font-family: "Inter", sans-serif; background: #06191C; }
+  .bg { position: absolute; inset: 0; background: url(assets/3d-coins.jpg) center / cover no-repeat; transform: scale(1.06); transform-origin: 90% 60%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #061A1D 0%, #061A1D 44%, rgba(6,26,29,.7) 52%, transparent 62%); }
 
   .brand { position: absolute; top: 40px; left: 52px; display: flex; align-items: center; gap: 20px; }
   .brand .gw { height: 50px; display: block; }
@@ -15,37 +16,35 @@
   .brand .gem { width: 60px; height: 60px; border-radius: 14px; overflow: hidden; }
   .brand .gem img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  .copy { position: absolute; left: 52px; top: 160px; width: 560px; }
-  .big { font-size: 112px; font-weight: 900; letter-spacing: -.05em; line-height: .92; text-transform: uppercase; }
-  .big .g { color: #34D399; }
-  .free { display: inline-block; margin-top: 30px; background: #FDE047; color: #141418; font-size: 58px; font-weight: 900;
-    padding: 6px 26px 10px; border-radius: 16px; transform: rotate(-3deg); letter-spacing: -.02em; }
+  .copy { position: absolute; left: 52px; top: 150px; }
+  .big { font-size: 112px; font-weight: 900; letter-spacing: -.05em; line-height: .94; text-transform: uppercase;
+    text-shadow: 0 1px 0 #A7F3D0, 0 2px 0 #6EE7B7, 0 3px 0 #34D399, 0 4px 0 #10B981, 0 5px 0 #059669, 0 6px 0 #047857, 0 7px 0 #065F46,
+                 0 10px 10px rgba(0,0,0,.5), 0 20px 40px rgba(0,0,0,.6); }
+  .big .g { color: #34D399; text-shadow: 0 1px 0 #10B981, 0 2px 0 #059669, 0 3px 0 #047857, 0 4px 0 #065F46, 0 5px 0 #064E3B, 0 6px 0 #053D2F, 0 7px 0 #042F24,
+                 0 10px 10px rgba(0,0,0,.5), 0 20px 40px rgba(0,0,0,.6); }
+  .free { display: inline-block; margin-top: 34px; font-size: 56px; font-weight: 900; letter-spacing: -.02em; color: #141418;
+    padding: 6px 26px 12px; border-radius: 18px; transform: rotate(-3deg);
+    background: linear-gradient(180deg, #FEF08A 0%, #FDE047 50%, #FACC15 100%);
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.7), 0 8px 0 #A16207, 0 22px 36px rgba(253,224,71,.3); }
 
-  .chart { position: absolute; right: 70px; top: 110px; width: 540px; height: 470px; display: flex; align-items: flex-end; justify-content: space-between; gap: 26px; }
-  .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  .bar { width: 100%; border-radius: 18px 18px 6px 6px; display: flex; align-items: flex-start; justify-content: center; padding-top: 16px;
-    font-size: 64px; font-weight: 900; color: rgba(255,255,255,.95); }
-  .name { font-size: 40px; font-weight: 900; letter-spacing: -.02em; }
-  .q { position: absolute; right: 210px; top: 30px; font-size: 150px; font-weight: 900; color: #FDE047; transform: rotate(10deg); text-shadow: 0 10px 30px rgba(0,0,0,.6); }
+  .tag { position: absolute; font-size: 36px; font-weight: 900; letter-spacing: -.01em; padding: 6px 16px 8px; border-radius: 12px;
+    background: rgba(6,20,26,.85); border: 3px solid currentColor; transform: translateX(-50%); }
 </style>
 </head>
 <body>
+  <div class="bg"></div>
+  <div class="shade"></div>
   <div class="brand">
     <img class="gw" src="assets/gw-white-tight.png" alt="GridWork" />
     <div class="plus">+</div>
     <div class="gem"><img src="assets/gemini-tight.png" alt="Gemini" /></div>
   </div>
-
   <div class="copy">
     <div class="big">Which<br/>Cloud Is<br/><span class="g">Cheaper?</span></div>
     <div class="free">FREE AI CHECK</div>
   </div>
-
-  <div class="chart">
-    <div class="col"><div class="bar" style="height:330px;background:#F59E0B">$</div><div class="name">AWS</div></div>
-    <div class="col"><div class="bar" style="height:240px;background:#3B82F6">$</div><div class="name">GCP</div></div>
-    <div class="col"><div class="bar" style="height:290px;background:#0EA5E9">$</div><div class="name">AZURE</div></div>
-  </div>
-  <div class="q">?</div>
+  <div class="tag" style="left:752px; top:470px; color:#FDBA74;">AWS</div>
+  <div class="tag" style="left:925px; top:540px; color:#93C5FD;">GCP</div>
+  <div class="tag" style="left:1090px; top:500px; color:#67E8F9;">AZURE</div>
 </body>
 </html>
