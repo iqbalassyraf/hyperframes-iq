@@ -1,0 +1,35 @@
+/* Shared BOLD / high-clarity collage style for GridWork thumbnails */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; font-family: "Inter", sans-serif; color: #fff; background: #0A0A0D; }
+.bg { position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 55% at 55% 58%, rgba(37,99,235,.35) 0%, transparent 70%), #0A0A0D; }
+.grid { position: absolute; inset: 0; opacity: .35;
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 48px 48px; }
+
+/* Title */
+.title { position: absolute; top: 30px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 22px;
+  font-size: 92px; font-weight: 900; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+.hl { display: inline-block; background: #FDE047; color: #0A0A0D; padding: 4px 24px 12px; border-radius: 10px; }
+.strike { position: relative; color: #6B6B78; }
+.strike::after { content: ""; position: absolute; left: -8px; right: -8px; top: 52%; height: 12px; background: #EF4444; transform: rotate(-4deg); }
+
+/* Cards */
+.card { position: absolute; background: #fff; border-radius: 18px; padding: 8px; box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+.card .shot { width: 100%; height: 100%; border-radius: 12px; background-repeat: no-repeat; background-color: #0B0F17; }
+
+/* Logo tiles */
+.tile { position: absolute; width: 118px; height: 118px; background: #fff; border-radius: 24px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,.55); }
+.tile img { max-width: 74%; max-height: 66%; display: block; }
+
+/* Chips */
+.chip { position: absolute; background: #FDE047; color: #0A0A0D; border-radius: 12px; padding: 10px 22px 12px; font-size: 38px; font-weight: 900;
+  letter-spacing: -.03em; white-space: nowrap; box-shadow: 0 16px 34px rgba(0,0,0,.5); }
+
+/* Brand lockup */
+.brand { position: absolute; left: 48px; bottom: 34px; display: flex; align-items: center; gap: 16px; }
+.brand .gw { height: 40px; display: block; }
+.brand .plus { font-size: 46px; font-weight: 900; color: #FDE047; line-height: 1; margin-top: -4px; }
+.brand .gem { width: 48px; height: 48px; border-radius: 11px; overflow: hidden; }
+.brand .gem img { width: 100%; height: 100%; display: block; object-fit: cover; }
