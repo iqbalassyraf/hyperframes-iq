@@ -1,49 +1,35 @@
-/* Shared light / playful / elegant collage style for GridWork thumbnails */
+/* Shared BOLD / high-clarity collage style for GridWork thumbnails */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { width: 1280px; height: 720px; overflow: hidden; position: relative; font-family: "Inter", sans-serif; color: #1B1A22;
-  background: #FBF7F0; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; font-family: "Inter", sans-serif; color: #fff; background: #0A0A0D; }
 .bg { position: absolute; inset: 0;
-  background:
-    radial-gradient(circle at 12% 78%, rgba(255,182,193,.55) 0%, transparent 32%),
-    radial-gradient(circle at 88% 22%, rgba(196,181,253,.55) 0%, transparent 34%),
-    radial-gradient(circle at 82% 88%, rgba(167,243,208,.6) 0%, transparent 30%),
-    radial-gradient(circle at 20% 15%, rgba(254,240,138,.6) 0%, transparent 30%),
-    #FBF7F0; }
-.dots { position: absolute; inset: 0; opacity: .5; background-image: radial-gradient(rgba(27,26,34,.12) 1.3px, transparent 1.3px); background-size: 28px 28px; }
+  background: radial-gradient(ellipse 60% 55% at 55% 58%, rgba(37,99,235,.35) 0%, transparent 70%), #0A0A0D; }
+.grid { position: absolute; inset: 0; opacity: .35;
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 48px 48px; }
 
 /* Title */
-.title { position: absolute; top: 34px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 22px;
-  font-family: "Instrument Serif", serif; font-size: 116px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
-.title em { font-style: italic; }
-.hl { display: inline-block; padding: 0 26px 10px; border-radius: 18px; background: #FDE047; transform: rotate(-2deg); }
-.hl.pink { background: #FBCFE8; }
-.hl.mint { background: #A7F3D0; }
-.strike { position: relative; color: #9A93A6; }
-.strike::after { content: ""; position: absolute; left: -6px; right: -6px; top: 54%; height: 8px; border-radius: 4px; background: #F472B6; transform: rotate(-3deg); }
-
-/* Hero */
-.hero { position: absolute; left: 330px; top: 160px; width: 620px; height: 620px; background: url(assets/3d-pastel-cloud.jpg) center / cover; mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 48% 40% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 48% 40% at 50% 50%, #000 62%, transparent 100%); filter: brightness(1.04) saturate(1.15); }
+.title { position: absolute; top: 30px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 22px;
+  font-size: 92px; font-weight: 900; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+.hl { display: inline-block; background: #FDE047; color: #0A0A0D; padding: 4px 24px 12px; border-radius: 10px; }
+.strike { position: relative; color: #6B6B78; }
+.strike::after { content: ""; position: absolute; left: -8px; right: -8px; top: 52%; height: 12px; background: #EF4444; transform: rotate(-4deg); }
 
 /* Cards */
-.card { position: absolute; background: #fff; border-radius: 22px; padding: 10px; box-shadow: 0 24px 50px rgba(60,40,90,.18), 0 4px 10px rgba(60,40,90,.08); }
-.card .shot { width: 100%; height: 100%; border-radius: 14px; background-repeat: no-repeat; }
-.chip { position: absolute; background: #fff; border-radius: 999px; padding: 12px 24px; font-size: 30px; font-weight: 800; letter-spacing: -.02em;
-  box-shadow: 0 16px 34px rgba(60,40,90,.16); white-space: nowrap; }
+.card { position: absolute; background: #fff; border-radius: 18px; padding: 8px; box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+.card .shot { width: 100%; height: 100%; border-radius: 12px; background-repeat: no-repeat; background-color: #0B0F17; }
 
 /* Logo tiles */
-.tile { position: absolute; width: 112px; height: 112px; background: #fff; border-radius: 28px; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 18px 36px rgba(60,40,90,.18), 0 3px 8px rgba(60,40,90,.08); }
-.tile img { max-width: 72%; max-height: 64%; display: block; }
-.tile.gem img { max-width: 100%; max-height: 100%; border-radius: 28px; }
+.tile { position: absolute; width: 118px; height: 118px; background: #fff; border-radius: 24px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,.55); }
+.tile img { max-width: 74%; max-height: 66%; display: block; }
+
+/* Chips */
+.chip { position: absolute; background: #FDE047; color: #0A0A0D; border-radius: 12px; padding: 10px 22px 12px; font-size: 38px; font-weight: 900;
+  letter-spacing: -.03em; white-space: nowrap; box-shadow: 0 16px 34px rgba(0,0,0,.5); }
 
 /* Brand lockup */
-.brand { position: absolute; left: 48px; bottom: 34px; display: flex; align-items: center; gap: 16px; background: rgba(255,255,255,.85);
-  padding: 12px 20px; border-radius: 20px; box-shadow: 0 12px 28px rgba(60,40,90,.12); }
-.brand .gw { height: 38px; display: block; }
-.brand .plus { font-size: 44px; font-weight: 900; color: #EC4899; line-height: 1; margin-top: -4px; }
-.brand .gem { width: 46px; height: 46px; border-radius: 11px; overflow: hidden; }
+.brand { position: absolute; left: 48px; bottom: 34px; display: flex; align-items: center; gap: 16px; }
+.brand .gw { height: 40px; display: block; }
+.brand .plus { font-size: 46px; font-weight: 900; color: #FDE047; line-height: 1; margin-top: -4px; }
+.brand .gem { width: 48px; height: 48px; border-radius: 11px; overflow: hidden; }
 .brand .gem img { width: 100%; height: 100%; display: block; object-fit: cover; }
-
-/* Sparkles */
-.sp { position: absolute; font-size: 46px; line-height: 1; }

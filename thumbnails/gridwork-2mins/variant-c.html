@@ -2,39 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Variant C — Which cloud is cheaper?</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<title>Variant C — Which Cloud Is CHEAPER?</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 <style>
-  .big { width: 150px; height: 150px; border-radius: 36px; }
-  .price { position: absolute; font-family: "Instrument Serif", serif; font-style: italic; font-size: 54px; line-height: 1; background: #fff;
-    padding: 6px 18px 10px; border-radius: 16px; box-shadow: 0 12px 26px rgba(60,40,90,.15); }
+  .tile.big { width: 200px; height: 200px; border-radius: 36px; }
+  .vs { position: absolute; font-size: 64px; font-weight: 900; color: #FDE047; letter-spacing: -.04em; }
+  .price { position: absolute; font-size: 60px; font-weight: 900; color: #fff; letter-spacing: -.03em; width: 200px; text-align: center; }
 </style>
 </head>
 <body>
-  <div class="bg"></div><div class="dots"></div>
+  <div class="bg"></div><div class="grid"></div>
 
-  <div class="title"><span>Which cloud is</span><span class="hl mint"><em>cheaper?</em></span></div>
+  <div class="title"><span>Which Cloud Is</span><span class="hl">CHEAPER?</span></div>
 
-  <div class="hero" style="left:330px; top:180px;"></div>
+  <div class="tile big" style="left:150px; top:225px;"><img src="assets/aws-tight.png" alt="AWS" /></div>
+  <div class="vs" style="left:385px; top:290px;">VS</div>
+  <div class="tile big" style="left:540px; top:225px;"><img src="assets/gcp-tight.png" alt="GCP" /></div>
+  <div class="vs" style="left:775px; top:290px;">VS</div>
+  <div class="tile big" style="left:930px; top:225px;"><img src="assets/azure-tight.png" alt="Azure" /></div>
 
-  <div class="tile big" style="left:120px; top:270px; transform:rotate(-8deg);"><img src="assets/aws-tight.png" alt="AWS" /></div>
-  <div class="price" style="left:150px; top:440px; transform:rotate(-6deg);">$ ?</div>
+  <div class="price" style="left:150px; top:450px;">$ ???</div>
+  <div class="price" style="left:540px; top:450px;">$ ???</div>
+  <div class="price" style="left:930px; top:450px;">$ ???</div>
 
-  <div class="tile big" style="left:1010px; top:250px; transform:rotate(8deg);"><img src="assets/gcp-tight.png" alt="GCP" /></div>
-  <div class="price" style="left:1040px; top:420px; transform:rotate(5deg);">$ ?</div>
-
-  <div class="tile big" style="left:860px; top:470px; transform:rotate(-5deg);"><img src="assets/azure-tight.png" alt="Azure" /></div>
-  <div class="price" style="left:780px; top:600px; transform:rotate(-4deg);">$ ?</div>
-
-  <div class="chip" style="left:470px; top:610px; transform:rotate(-2deg); background:#FDE047;">Free AI check ✦</div>
-
-  <div class="sp" style="left:330px; top:220px; color:#F59E0B;">✦</div>
-  <div class="sp" style="left:930px; top:200px; color:#EC4899; font-size:36px;">✦</div>
-  <div class="sp" style="left:300px; top:520px; color:#8B5CF6;">✧</div>
+  <div class="chip" style="left:470px; top:570px;">FREE AI CHECK</div>
 
   <div class="brand">
-    <img class="gw" src="assets/gw-dark-tight.png" alt="GridWork" />
+    <img class="gw" src="assets/gw-white-tight.png" alt="GridWork" />
     <div class="plus">+</div>
     <div class="gem"><img src="assets/gemini-tight.png" alt="Gemini" /></div>
   </div>
