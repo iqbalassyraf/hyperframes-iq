@@ -61,10 +61,9 @@ def build_voice_chain(stats: dict) -> str:
     """Build gentle voice filter chain; bypasses afftdn when recording is already clean."""
     steps = ["highpass=f=80"]
     if stats["needs_denoise"]:
-        # Gentle spectral denoise + soft gate only when raw hiss is actually detected
-        steps.append("afftdn=nr=11:nf=-48:tn=1")
-        steps.append("lowpass=f=14500")
-        steps.append("agate=threshold=-44dB:ratio=2.0:attack=10:release=180")
+        # Gentle spectral denoise only when raw hiss is actually detected (no agate so soft consonants aren't clipped)
+        steps.append("afftdn=nr=9:nf=-50:tn=1")
+        steps.append("lowpass=f=15000")
     steps.append("acompressor=threshold=-18dB:ratio=2.0:attack=15:release=160:makeup=1.5")
     steps.append("loudnorm=I=-14:TP=-1.5:LRA=11")
     return ",".join(steps)
